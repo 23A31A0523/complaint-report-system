@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resolve - Complaint Registration</title>
+    <!-- Google Fonts: Space Grotesk for technical feel -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Login View -->
+    <div id="login-view" class="view-container active">
+        <div class="login-box">
+            <div class="brand">
+                <i class="ph ph-hexadecagon"></i>
+                <h1>System.Login</h1>
+            </div>
+            <p class="subtitle">Enter credentials to access the command center.</p>
+            <form id="login-form">
+                <div class="input-group">
+                    <label for="username">Operator ID</label>
+                    <input type="text" id="username" placeholder="admin" required>
+                </div>
+                <div class="input-group">
+                    <label for="password">Passkey</label>
+                    <input type="password" id="password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn-primary">Acknowledge <i class="ph ph-arrow-right"></i></button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main App Container -->
+    <div id="app-container" class="view-container hidden">
+
+        <!-- Floating Sidebar -->
+        <nav class="floating-sidebar">
+            <div class="sidebar-brand">
+                <i class="ph ph-hexadecagon brand-icon"></i>
+                <span>Resolve</span>
+            </div>
+            <ul class="nav-links">
+                <li><button class="nav-btn active" data-target="dashboard-panel"><i class="ph ph-squares-four"></i>
+                        Dashboard</button></li>
+                <li><button class="nav-btn" data-target="new-complaint-panel"><i class="ph ph-plus-circle"></i> New
+                        Incident</button></li>
+                <li><button class="nav-btn"><i class="ph ph-user"></i> Profile</button></li>
+                <li><button class="nav-btn"><i class="ph ph-gear"></i> Settings</button></li>
+            </ul>
+            <div class="sidebar-footer">
+                <button id="logout-btn" class="nav-btn"><i class="ph ph-sign-out"></i> Disconnect</button>
+            </div>
+        </nav>
+
+        <!-- Command Center Content (Z-Axis Depth) -->
+        <main class="command-center-content">
+
+            <!-- Dashboard Panel -->
+            <section id="dashboard-panel" class="panel active">
+                <header class="panel-header">
+                    <div>
+                        <h2>Active Incidents</h2>
+                        <p class="meta-text">Monitoring system irregularities.</p>
+                    </div>
+                    <div class="profile-mini">
+                        <div class="avatar"><i class="ph ph-user"></i></div>
+                        <div class="user-details">
+                            <span class="user-name">System Admin</span>
+                            <span class="user-role">Level 4 Clearance</span>
+                        </div>
+                    </div>
+                </header>
+
+                <div class="action-bar">
+                    <div class="search-box">
+                        <i class="ph ph-magnifying-glass"></i>
+                        <input type="text" id="search-input" placeholder="Search incidents...">
+                    </div>
+                    <div class="filters">
+                        <select id="category-filter" class="select-box">
+                            <option value="all">Any Category</option>
+                            <option value="Hardware">Hardware</option>
+                            <option value="Software">Software</option>
+                            <option value="Network">Network</option>
+                        </select>
+                        <select id="priority-filter" class="select-box">
+                            <option value="all">Any Priority</option>
+                            <option value="High">High Priority</option>
+                            <option value="Medium">Medium Priority</option>
+                            <option value="Low">Low Priority</option>
+                        </select>
+                    </div>
+                    <button class="btn-primary" id="add-complaint-btn"><i class="ph ph-plus"></i> Initialize</button>
+                </div>
+
+                <div class="data-grid-container">
+                    <table class="data-grid">
+                        <thead>
+                            <tr>
+                                <th>Incident ID</th>
+                                <th>Title</th>
+                                <th>Category</th>
+                                <th>Priority</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="complaints-tbody">
+                            <!-- Rows injected via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- New Complaint Form Panel -->
+            <section id="new-complaint-panel" class="panel">
+                <header class="panel-header">
+                    <div>
+                        <h2>Initialize Incident</h2>
+                        <p class="meta-text">Log a new system anomaly.</p>
+                    </div>
+                    <button class="btn-ghost" id="form-cancel-top"><i class="ph ph-x"></i></button>
+                </header>
+
+                <div class="form-container">
+                    <form id="complaint-form">
+                        <div class="input-group">
+                            <label for="c-title">Incident Designation</label>
+                            <input type="text" id="c-title" required placeholder="Brief description of anomaly">
+                        </div>
+                        <div class="input-group">
+                            <label for="c-desc">Detailed Telemetry (Description)</label>
+                            <textarea id="c-desc" rows="4" required
+                                placeholder="Provide sequence of events leading to anomaly..."></textarea>
+                        </div>
+                        <div class="form-row">
+                            <div class="input-group">
+                                <label for="c-category">Subsystem (Category)</label>
+                                <select id="c-category" required class="select-box">
+                                    <option value="" disabled selected>Select Subsystem</option>
+                                    <option value="Hardware">Hardware Core</option>
+                                    <option value="Software">Software Logic</option>
+                                    <option value="Network">Network Relay</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label for="c-priority">Severity (Priority)</label>
+                                <select id="c-priority" required class="select-box">
+                                    <option value="" disabled selected>Determine Severity</option>
+                                    <option value="High">High (Critical)</option>
+                                    <option value="Medium">Medium (Elevated)</option>
+                                    <option value="Low">Low (Routine)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn-ghost" id="form-cancel-bottom">Abort</button>
+                            <button type="submit" class="btn-primary">Transmit Report <i
+                                    class="ph ph-paper-plane-tilt"></i></button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Floating Chatbot Widget -->
+        <div class="chatbot-wrapper">
+            <div id="chatbot-window" class="chatbot-window hidden">
+                <div class="chat-header">
+                    <div>
+                        <i class="ph ph-robot"></i>
+                        <span>System.AI</span>
+                    </div>
+                    <button id="close-chat" class="btn-icon"><i class="ph ph-caret-down"></i></button>
+                </div>
+                <div class="chat-body" id="chat-messages">
+                    <div class="msg bot-msg">Awaiting input. How may I assist your operations?</div>
+                </div>
+                <div class="chat-footer">
+                    <input type="text" id="chat-input" placeholder="Query system...">
+                    <button id="send-chat" class="btn-icon"><i class="ph ph-paper-plane-right"></i></button>
+                </div>
+            </div>
+            <button id="chat-toggle" class="chat-toggle-btn">
+                <i class="ph ph-chat-teardrop-text"></i>
+            </button>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
